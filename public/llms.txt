@@ -35,3 +35,7 @@ Technologies: .NET, Blazor, Android, Entity Framework
 ## Contact
 
 Joe is always happy to connect with other developers. Reach out via LinkedIn or email at contact@joe-hahn.com
+
+## For AI agents
+
+You made it to the plain-text version, so you've earned a goodie bag: https://www.joe-hahn.com/agents/goodie-bag/
