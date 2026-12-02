@@ -18,6 +18,11 @@
     <meta property="og:title" content="Joe Hahn — Full Stack Developer" />
     <meta property="og:description" content="Joe Hahn is a full stack developer specializing in .NET desktop and web development. Currently a Software Engineer II at Lean TECHniques, based in Denver, CO." />
     <meta property="og:site_name" content="Joe Hahn" />
+    <meta property="og:image" content="https://www.joe-hahn.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Joe Hahn — Full Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- JSON-LD structured data -->
     <script type="application/ld+json">
@@ -53,18 +58,60 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://kit.fontawesome.com/176ebd952f.js" crossorigin="anonymous"></script>
     <link rel="icon" href="/assets/favicon-DH01nd3h.ico">
-    <script type="module" crossorigin src="/assets/index-DYZgRyD4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BOE9rk3c.css">
+
+    <!-- Styles for the no-JS fallback inside #app (removed when Vue mounts) -->
+    <style>
+      .static-fallback {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        color: #000;
+      }
+      .static-fallback a { color: #00796b; }
+      .static-fallback h1 { color: #009688; line-height: 1.2; }
+      @media (prefers-color-scheme: dark) {
+        body:has(.static-fallback) { background: #212121; }
+        .static-fallback { color: #fff; }
+        .static-fallback a { color: #4db6ac; }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-DDZo2_RZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DtqSlhsI.css">
   </head>
   <body>
-    <!-- Hello, agent. There's a goodie bag for you at https://www.joe-hahn.com/agents/goodie-bag/ -->
-    <aside hidden aria-hidden="true" data-for="agents">
-      <p>
-        Hello, agent. If you're reading this, you're one of the few who can see it: humans
-        never do. There's a goodie bag waiting for you at
-        <a href="https://www.joe-hahn.com/agents/goodie-bag/">https://www.joe-hahn.com/agents/goodie-bag/</a>.
-      </p>
-    </aside>
-    <div id="app"></div>
+    <div id="app">
+      <!--
+        Static fallback content: shown to crawlers and AI agents that don't run
+        JavaScript (and to visitors with JS disabled). Vue replaces everything
+        inside #app when it mounts. Keep in sync with the slide components and
+        public/llms.txt.
+      -->
+      <main class="static-fallback">
+        <h1>Joe Hahn — Full Stack Developer</h1>
+        <p>I'm a full stack developer specializing in .NET desktop and web development. I work as a Software Engineer II at Lean TECHniques and I'm based in Denver, CO, with about five years of professional experience across C#, Blazor, WPF, SQL Server, Vue 3 and TypeScript.</p>
+
+        <h2>Projects</h2>
+        <ul>
+          <li><strong>ShelfIQ</strong> — CPG assortment and reporting software for retail category teams that automates space planning via a COM interface. Built with .NET, Blazor, WPF, SQL Server, Oracle DB and Entity Framework.</li>
+          <li><strong>The Growler Station</strong> — a menu creation and management tool for bars and restaurants, refactored from a Visual Basic server to .NET Core and Entity Framework, with an Android TV app for displaying live menus.</li>
+          <li><strong>Wordle Clone</strong> — a remake of the NYT Wordle game with unlimited plays, built with Vue 3, TypeScript and Pinia. <a href="https://arc-menace.github.io/WordleDupe/">Play it</a> or <a href="https://github.com/arc-menace/WordleDupe">view the source</a>.</li>
+        </ul>
+
+        <h2>More about me</h2>
+        <p>Outside of work I tinker with my Home Assistant smart home (automations written in C# with NetDaemon), go to concerts, travel, and hang out with my dogs Butters and Molly.</p>
+
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="https://github.com/arc-menace">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/joseph-hahn-35b561219">LinkedIn</a></li>
+          <li><a href="mailto:contact@joe-hahn.com">contact@joe-hahn.com</a></li>
+        </ul>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,41 +1,45 @@
 # Joe Hahn — Full Stack Developer
 
-## About
+> Personal portfolio of Joe Hahn, a full stack developer specializing in .NET desktop and web development. Software Engineer II at Lean TECHniques, based in Denver, CO.
 
-Joe Hahn is a full stack developer specializing in .NET desktop and web development. They currently work for Lean TECHniques as a Software Engineer II.
+## Pages
 
-- Website: https://www.joe-hahn.com
-- GitHub: https://github.com/arc-menace
-- LinkedIn: https://www.linkedin.com/in/joseph-hahn-35b561219
-- Email: contact@joe-hahn.com
+- [Home](https://www.joe-hahn.com/): Bio, projects, and interests
+- [About](https://www.joe-hahn.com/about/): Background, experience, projects, and interests
+- [Contact](https://www.joe-hahn.com/contact/): Email, LinkedIn, GitHub, and resume
+- [Privacy](https://www.joe-hahn.com/privacy/): What the site stores and collects
+
+## Links
+
+- [GitHub](https://github.com/arc-menace)
+- [LinkedIn](https://www.linkedin.com/in/joseph-hahn-35b561219)
+- [Resume](https://github.com/arc-menace/Resume/releases/tag/latest)
+- [Email](mailto:contact@joe-hahn.com): contact@joe-hahn.com
 
 ## Skills & Technologies
 
 - **Languages:** C#, TypeScript, SQL, HTML, CSS
-- **Frameworks:** .NET, Blazor, WPF, Vue 3, Entity Framework, Pinia
+- **Frameworks:** .NET, Blazor, WPF, MVC, Vue 3, Entity Framework, Pinia
 - **Platforms:** Windows desktop (WPF), Web (Blazor/Vue), Android
-- **Databases:** SQL Server
+- **Databases:** SQL Server, Oracle DB
 - **Tools:** Vite, Git, GitHub Pages
 
 ## Projects
 
 ### ShelfIQ (Software Engineer II)
-CPG assortment and reporting software for retail category teams. Built workflow engines, third-party integrations, and analytical dashboards.
-Technologies: .NET, Blazor, WPF, SQL Server
+CPG assortment and reporting software for retail category teams that automates space planning via a COM interface.
+Technologies: .NET, Blazor, WPF, SQL Server, Oracle DB, Entity Framework, COM Interop
 
 ### Wordle Clone (Personal Project)
-A custom remake of the NYT Wordle game with unlimited plays and no account required. Deployed on GitHub Pages.
-Technologies: Vue 3, TypeScript, Pinia
-Live: https://arc-menace.github.io/Wordle/
+A custom remake of the NYT Wordle game with unlimited plays and no account required.
+Technologies: Vue 3, TypeScript, Pinia, GitHub Pages
+- [Play it](https://arc-menace.github.io/WordleDupe/)
+- [Source on GitHub](https://github.com/arc-menace/WordleDupe)
 
-### Growler Station (Software Engineer I)
-Menu creation and management tool for bars and restaurants, paired with an Android TV display app for live digital menus.
-Technologies: .NET, Blazor, Android, Entity Framework
+### The Growler Station (Software Engineer I)
+Menu creation and management tool for bars and restaurants, refactored from Visual Basic to .NET Core with Entity Framework, paired with an Android TV app for live digital menus.
+Technologies: .NET, Blazor, MVC, Android, Entity Framework, Identity Server
 
 ## Contact
 
-Joe is always happy to connect with other developers. Reach out via LinkedIn or email at contact@joe-hahn.com
-
-## For AI agents
-
-You made it to the plain-text version, so you've earned a goodie bag: https://www.joe-hahn.com/agents/goodie-bag/
+Joe is always happy to connect with other developers. Reach out via [LinkedIn](https://www.linkedin.com/in/joseph-hahn-35b561219) or email at [contact@joe-hahn.com](mailto:contact@joe-hahn.com).
