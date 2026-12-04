@@ -3,12 +3,9 @@ import { inject, ref, type Ref } from 'vue';
 import NavbarButton from './NavbarButton.vue';
 import SettingsDialog from '../settings/SettingsDialog.vue';
 import { navbarHeight } from '../../models/globals'
-import { useGlobalStore } from '../../store/globalStore'
 import { SECTION_IDS, type SectionId } from '../../config/sections'
 import { useHaptics } from '../../composables/useHaptics';
 
-const store = useGlobalStore();
-const isDev = import.meta.env.DEV;
 const { hapticLight } = useHaptics();
 
 const goToSection = inject<(id: SectionId) => void>('goToSection')!
@@ -26,9 +23,6 @@ const links: { id: SectionId; text: string }[] = [
 <template>
     <nav class="navbar" :class="{ 'navbar--scrolled': isScrolled }" aria-label="Main navigation">
         <SettingsDialog />
-        <v-btn v-if="isDev" icon @click="store.resetPrivacyNotice()" class="debug-privacy-btn" aria-label="[DEV] Reset privacy notice">
-            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-        </v-btn>
         <div class="margin-right-auto"></div>
         <div class="hamburger-menu">
             <v-menu location="bottom end">
@@ -154,11 +148,5 @@ const links: { id: SectionId; text: string }[] = [
 
 .margin-right-auto {
     margin-right: auto;
-}
-
-.debug-privacy-btn {
-    background-color: transparent;
-    box-shadow: none;
-    color: inherit;
 }
 </style>

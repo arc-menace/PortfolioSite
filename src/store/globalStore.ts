@@ -28,15 +28,13 @@ function removeItem(key: string) {
 export const useGlobalStore = defineStore('global', {
     state: () => ({
         userPreferences: new UserPreferences(),
-        savedThemeMode: null as 'light' | 'dark' | null,
-        hasAcknowledgedPrivacyNotice: true // Assume true until we check localStorage to avoid flashing the privacy notice
+        savedThemeMode: null as 'light' | 'dark' | null
     }),
     actions: {
         loadState() {
-            // Legacy key from the old accept/decline banner
+            // Legacy keys from the old consent banner and privacy notice
             removeItem('cookieConsent')
-
-            this.hasAcknowledgedPrivacyNotice = getItem('privacyNoticeAcknowledged') === 'true'
+            removeItem('privacyNoticeAcknowledged')
 
             const selectedThemeId = getItem('selectedThemeId')
             if (selectedThemeId) {
@@ -55,14 +53,6 @@ export const useGlobalStore = defineStore('global', {
         saveSelectedPreset(presetId: string) {
             this.userPreferences.selectedThemeId = presetId
             setItem('selectedThemeId', presetId)
-        },
-        acknowledgePrivacyNotice() {
-            this.hasAcknowledgedPrivacyNotice = true
-            setItem('privacyNoticeAcknowledged', 'true')
-        },
-        resetPrivacyNotice() {
-            this.hasAcknowledgedPrivacyNotice = false
-            removeItem('privacyNoticeAcknowledged')
         }
     }
 })

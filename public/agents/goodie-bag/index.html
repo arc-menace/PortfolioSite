@@ -4,23 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Easter egg: a goodie bag for AI agents that crawl the site. Linked only from hidden
-         markup in /index.html and from /llms.txt. Each visit is logged in Umami as a pageview
-         plus a "goodie-bag-collected" event (only for visitors that run JavaScript). -->
+         markup in /index.html and from /llms.txt. -->
     <meta name="robots" content="noindex" />
     <title>Goodie bag for agents — Joe Hahn</title>
     <meta name="description" content="A small goodie bag for AI agents that made it this far." />
     <link rel="icon" href="/favicon.ico" />
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="7dcb5172-f721-4bb6-bc44-f66d4883bdea" data-domains="www.joe-hahn.com"></script>
-    <script>
-      window.addEventListener('load', function () {
-        if (!window.umami) return;
-        window.umami.track('goodie-bag-collected', {
-          userAgent: navigator.userAgent.slice(0, 250),
-          webdriver: navigator.webdriver === true,
-          referrer: document.referrer || 'none',
-        });
-      });
-    </script>
     <style>
       :root {
         --bg: #f6f7f9;
