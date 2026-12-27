@@ -31,10 +31,10 @@ const engineering = [
                 <p class="lead">A free, open source desktop app that keeps a whole job search in one place: every application, company, interview and resume.</p>
                 <p class="body-text">I built it during my last job search. The AI resume tools I tried gave me skills I don't have and numbers that were made up, so I made one that works from a journal of what I've actually done. It's now in public beta.</p>
                 <div class="links">
-                    <a href="https://two-weeks.net" data-umami-event="project-link-click" data-umami-event-project="two-weeks" data-umami-event-link="live" target="_blank" rel="noopener noreferrer" class="text-link">
+                    <a href="https://two-weeks.net" target="_blank" rel="noopener noreferrer" class="text-link">
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> two-weeks.net
                     </a>
-                    <a href="https://github.com/arc-menace/two-weeks" data-umami-event="project-link-click" data-umami-event-project="two-weeks" data-umami-event-link="github" target="_blank" rel="noopener noreferrer" class="text-link">
+                    <a href="https://github.com/arc-menace/two-weeks" target="_blank" rel="noopener noreferrer" class="text-link">
                         <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
                     </a>
                 </div>

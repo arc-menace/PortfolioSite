@@ -14,8 +14,6 @@ const { hapticLight } = useHaptics();
             <div class="contact-links">
                 <a
                     href="mailto:contact@joe-hahn.com"
-                    data-umami-event="contact-click"
-                    data-umami-event-link="email"
                     class="contact-link"
                     @click="hapticLight()"
                 >
@@ -24,8 +22,6 @@ const { hapticLight } = useHaptics();
                 </a>
                 <a
                     href="https://github.com/arc-menace"
-                    data-umami-event="contact-click"
-                    data-umami-event-link="github"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-link"
@@ -35,8 +31,6 @@ const { hapticLight } = useHaptics();
                 </a>
                 <a
                     href="https://www.linkedin.com/in/joseph-hahn-35b561219"
-                    data-umami-event="contact-click"
-                    data-umami-event-link="linkedin"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-link"
@@ -46,8 +40,6 @@ const { hapticLight } = useHaptics();
                 </a>
                 <a
                     href="https://github.com/arc-menace/Resume/releases/tag/latest"
-                    data-umami-event="contact-click"
-                    data-umami-event-link="resume"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-link"

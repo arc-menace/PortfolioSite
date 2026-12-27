@@ -1,0 +1,82 @@
+/* Shared styles for the static trust pages (/about, /contact, /privacy).
+   These pages are plain HTML so agents and crawlers can read them without JS. */
+
+:root {
+    --bg: #ffffff;
+    --surface: #f5f5f5;
+    --text: #000000;
+    --muted: #555555;
+    --primary: #009688;
+    --link: #00796b;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #212121;
+        --surface: #424242;
+        --text: #ffffff;
+        --muted: #bdbdbd;
+        --link: #4db6ac;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+}
+
+header, main, footer {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+header {
+    padding-top: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+a { color: var(--link); }
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+h1 {
+    color: var(--primary);
+    line-height: 1.2;
+    margin-top: 2rem;
+}
+
+h2 { margin-top: 2rem; }
+
+footer {
+    margin-top: 3rem;
+    padding-bottom: 2rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}

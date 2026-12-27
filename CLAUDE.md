@@ -39,7 +39,7 @@ Section IDs are defined in `src/config/sections.ts` and double as element ids / 
 
 ```
 src/
-├── App.vue                    # Root — Navbar, the five sections, footer, PrivacyNotice
+├── App.vue                    # Root — Navbar, the five sections, footer
 ├── main.ts                    # Entry — registers Vuetify, Pinia, mounts app
 ├── style.css                  # Global tokens (fonts, hairlines, gutters) + shared text classes
 ├── zindex.css                 # Z-index constants
@@ -47,7 +47,6 @@ src/
 ├── components/
 │   ├── about/                 # About sub-sections (intro, dogs, smarthome)
 │   ├── bio/                   # Home page bio, scroll button, .NET button
-│   ├── privacy/               # Privacy notice (info-only, dismissible)
 │   ├── layout/                # PageSection — section wrapper (title rail + content column)
 │   ├── navbar/                # Navbar + NavbarButton (responsive, hamburger <=720px)
 │   ├── projects/              # ProjectSection wrapper + individual project entries
@@ -65,7 +64,7 @@ src/
 
 - **Composables** — `useHaptics()` for haptic feedback, `useThemeColors()` for reactive theme management
 - **Provide/Inject** — `goToSection()`, `activeSectionId` and `isScrolled` are provided at App level, injected where needed
-- **Pinia store** (`useGlobalStore`) — manages user preferences, theme mode, privacy notice acknowledgement; persists preferences to localStorage
+- **Pinia store** (`useGlobalStore`) — manages user preferences, theme mode; persists preferences to localStorage
 - **Scoped CSS + Vuetify CSS variables** — theming via `rgb(var(--v-theme-primary))` pattern, no Tailwind
 - **Shared tokens** — `style.css` defines `--font-sans`, `--font-mono`, `--text-muted`, `--text-subtle`, `--hairline` and the `.lead` / `.body-text` / `.sub-heading` / `.text-link` classes; use these instead of redefining text styles per component
 - **Code splitting** — Vanta + Three.js are split into a separate `vanta` chunk via Rollup manual chunks

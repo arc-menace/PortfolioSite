@@ -7,11 +7,9 @@ import About from './pages/About.vue'
 import TwoWeeks from './pages/TwoWeeks.vue'
 import Projects from './pages/Projects.vue'
 import Contact from './pages/Contact.vue'
-import PrivacyNotice from './components/privacy/PrivacyNotice.vue'
 import { useGlobalStore } from './store/globalStore'
 import { useThemeColors } from './composables/useThemeColors'
 import { useSectionNav } from './composables/useSectionNav'
-import type { SectionId } from './config/sections'
 
 const store = useGlobalStore()
 const theme = useTheme()
@@ -37,14 +35,6 @@ provide('goToSection', goToSection)
 provide('activeSectionId', activeSectionId)
 provide('isScrolled', isScrolled)
 
-// Record each section the first time it scrolls into view.
-const viewedSections = new Set<SectionId>()
-watch(activeSectionId, (id) => {
-  if (viewedSections.has(id)) return
-  viewedSections.add(id)
-  window.umami?.track('slide-view', { slide: id })
-})
-
 const year = new Date().getFullYear()
 </script>
 
@@ -67,7 +57,6 @@ const year = new Date().getFullYear()
     <div class="site-footer-inner">&copy; {{ year }} Joe Hahn</div>
   </footer>
 
-  <PrivacyNotice />
 </template>
 
 <style>
