@@ -18,6 +18,7 @@ const isScrolled = inject<Ref<boolean>>('isScrolled', ref(false))
 const links: { id: SectionId; text: string }[] = [
     { id: SECTION_IDS.home, text: 'Home' },
     { id: SECTION_IDS.about, text: 'About' },
+    { id: SECTION_IDS.twoWeeks, text: 'two weeks' },
     { id: SECTION_IDS.projects, text: 'Projects' },
     { id: SECTION_IDS.contact, text: 'Contact' },
 ]
@@ -135,14 +136,14 @@ const links: { id: SectionId; text: string }[] = [
     font-size: 1.5rem;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 900px) {
     .navbar-buttons {
         gap: 1.5rem;
         padding-right: 1.25rem;
     }
 }
 
-@media only screen and (max-width: 480px) {
+@media only screen and (max-width: 720px) {
     .navbar-buttons {
         display: none;
     }

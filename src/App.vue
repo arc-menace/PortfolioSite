@@ -4,6 +4,7 @@ import { useTheme } from 'vuetify'
 import Navbar from './components/navbar/Navbar.vue'
 import Home from './pages/Home.vue'
 import About from './pages/About.vue'
+import TwoWeeks from './pages/TwoWeeks.vue'
 import Projects from './pages/Projects.vue'
 import Contact from './pages/Contact.vue'
 import PrivacyNotice from './components/privacy/PrivacyNotice.vue'
@@ -57,6 +58,7 @@ const year = new Date().getFullYear()
   <main id="main-content">
     <Home />
     <About />
+    <TwoWeeks />
     <Projects />
     <Contact />
   </main>

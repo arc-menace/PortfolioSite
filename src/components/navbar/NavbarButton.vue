@@ -35,6 +35,7 @@ const { hapticLight } = useHaptics();
     font-family: var(--font-mono);
     color: inherit;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -65,7 +66,7 @@ const { hapticLight } = useHaptics();
     border-radius: 2px;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 900px) {
     .navbar-link {
         gap: 0.3rem;
         font-size: 1.2rem;

@@ -19,6 +19,12 @@ Joe Hahn is a full stack developer specializing in .NET desktop and web developm
 
 ## Projects
 
+### two weeks (Personal Project)
+A free, open source desktop app for running a job search: tracks applications, keeps a journal of work history, and writes resumes and cover letters in Markdown with PDF output. Local first, with optional AI. In public beta for Windows, macOS and Linux.
+Technologies: Electron, Vue 3, TypeScript, Tailwind CSS, SQLite, Drizzle, pandoc, typst
+Live: https://two-weeks.net
+Source: https://github.com/arc-menace/two-weeks
+
 ### ShelfIQ (Software Engineer II)
 CPG assortment and reporting software for retail category teams. Built workflow engines, third-party integrations, and analytical dashboards.
 Technologies: .NET, Blazor, WPF, SQL Server
