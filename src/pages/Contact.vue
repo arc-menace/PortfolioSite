@@ -38,16 +38,6 @@ const { hapticLight } = useHaptics();
                     <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                     LinkedIn
                 </a>
-                <a
-                    href="https://github.com/arc-menace/Resume/releases/tag/latest"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-link"
-                    @click="hapticLight()"
-                >
-                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                    Resume
-                </a>
             </div>
 
             <p class="contact-note">I do not work with military or weapons contractors, gambling sites or fossil fuel companies.</p>
@@ -105,6 +95,10 @@ const { hapticLight } = useHaptics();
     .contact-links {
         display: grid;
         grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-link:first-child {
+        grid-column: 1 / -1;
     }
 }
 </style>

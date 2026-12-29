@@ -29,7 +29,7 @@ This is a **single, natively scrolling page** — no router and no scroll hijack
 **Sections (in order):**
 1. `home` — Bio + Vanta animated background (full-viewport hero)
 2. `about` — Intro + facts, dogs, smart home
-3. `projects` — ShelfIQ, Wordle Clone, Growler Station
+3. `projects` — two weeks (always lowercase), ShelfIQ, Wordle Clone, Growler Station
 4. `contact` — Contact links
 
 Section IDs are defined in `src/config/sections.ts` and double as element ids / URL hashes (`/#projects`). `useSectionNav()` (called once in `App.vue`) tracks the active section and scroll state and exposes `goToSection(id)`; all three are provided/injected into child components.
@@ -48,7 +48,7 @@ src/
 │   ├── bio/                   # Home page bio, scroll button, .NET button
 │   ├── layout/                # PageSection — section wrapper (title rail + content column)
 │   ├── navbar/                # Navbar + NavbarButton (responsive, hamburger <480px)
-│   ├── projects/              # ProjectSection wrapper + individual project entries
+│   ├── projects/              # ProjectSection wrapper + individual project entries, AppScreenshot (theme-aware two weeks screenshots)
 │   ├── settings/              # Theme/color settings dialog
 │   └── shared/                # Reusable components (TechChip)
 ├── composables/               # useHaptics, useThemeColors, useSectionNav
@@ -76,7 +76,7 @@ src/
 
 ### Design Conventions
 
-Keep it plain and editorial: sans-serif body text, monospace only for the hero, navbar and section titles. Separate things with whitespace and hairlines rather than boxes. Avoid tinted cards, icon-in-circle badges, uppercase letter-spaced labels, glows and decorative animation. The theme's primary color is an accent (active nav, link underlines, focus rings), not a fill.
+Keep it plain and editorial: sans-serif body text, monospace only for the hero, navbar and section titles. Separate things with whitespace and hairlines rather than boxes. Avoid tinted cards, icon-in-circle badges, uppercase letter-spaced labels, glows and decorative animation; the ShelfIQ brand carousel is the one deliberate exception (it pauses on hover and is static under `prefers-reduced-motion`). The theme's primary color is an accent (active nav, link underlines, focus rings), not a fill.
 
 ### Theme System
 
@@ -88,14 +88,14 @@ All content is **hardcoded in component templates** — there is no CMS or data 
 
 **Static assets:**
 - Dog images: `public/images/dogs/`
-- Resume PDF: `public/JoeHahnResume.pdf`
+- two weeks screenshots: `public/images/two-weeks/<name>-light.webp` and `<name>-dark.webp`. They are captures of the app's real components with made-up companies and people, except `editor`, which shows Joe's real resume; `AppScreenshot` picks the one for the current theme, so always add both
 - SVG icons: `src/assets/icons/`
 
 ## Responsive Breakpoints
 
 - **>=900px** — section title sits in a left rail beside the content
 - **>480px** — full navbar with numbered links
-- **<=480px** — hamburger menu, text scales down, fact rows stack, contact links form a 2x2 grid
+- **<=480px** — hamburger menu, text scales down, fact rows stack, contact links form a grid with Email on its own row
 - **<=768px** — navbar font sizes reduce, scroll button hidden on short viewports
 
 ## Accessibility
