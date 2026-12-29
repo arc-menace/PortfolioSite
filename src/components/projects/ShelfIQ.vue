@@ -36,7 +36,7 @@ const highlights = [
 ]
 
 function logoUrl(domain: string) {
-    return `https://img.logo.dev/${domain}?token=${LOGO_DEV_TOKEN}&size=80&format=png`
+    return `https://img.logo.dev/${domain}?token=${LOGO_DEV_TOKEN}&size=96&format=png`
 }
 </script>
 
@@ -53,23 +53,27 @@ function logoUrl(domain: string) {
 
         <div class="brands">
             <p class="brands-caption">Used by some of the world's largest brands</p>
-            <ul class="brand-list">
-                <li v-for="brand in brands" :key="brand.domain">
-                    <v-tooltip :text="brand.name" location="top">
-                        <template #activator="{ props }">
-                            <img
-                                v-bind="props"
-                                :src="logoUrl(brand.domain)"
-                                :alt="brand.name"
-                                class="brand-logo"
-                                width="40"
-                                height="40"
-                                loading="lazy"
-                            />
-                        </template>
-                    </v-tooltip>
-                </li>
-            </ul>
+            <div class="brand-carousel">
+                <div class="brand-track">
+                    <!-- The second, hidden copy fills in behind the first so the loop has no seam. -->
+                    <ul v-for="copy in 2" :key="copy" class="brand-list" :aria-hidden="copy === 2 || undefined">
+                        <li v-for="brand in brands" :key="brand.domain">
+                            <v-tooltip :text="brand.name" location="top">
+                                <template #activator="{ props }">
+                                    <img
+                                        v-bind="props"
+                                        :src="logoUrl(brand.domain)"
+                                        :alt="brand.name"
+                                        class="brand-logo"
+                                        width="48"
+                                        height="48"
+                                    />
+                                </template>
+                            </v-tooltip>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
         <div class="tag-list">
@@ -127,13 +131,36 @@ function logoUrl(domain: string) {
     color: var(--text-subtle);
 }
 
+.brand-carousel {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.brand-track {
+    display: flex;
+    width: max-content;
+    animation: brand-scroll 40s linear infinite;
+}
+
+.brand-carousel:hover .brand-track {
+    animation-play-state: paused;
+}
+
+/* The trailing padding matches the gap, so both copies are exactly half the track.
+   One copy has to stay wider than the content column (800px). */
 .brand-list {
+    --brand-gap: 48px;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--brand-gap) 0 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
+    flex-shrink: 0;
+    gap: var(--brand-gap);
+}
+
+@keyframes brand-scroll {
+    to { transform: translateX(-50%); }
 }
 
 .brand-list li {
@@ -142,11 +169,12 @@ function logoUrl(domain: string) {
 
 .brand-logo {
     display: block;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 8px;
     object-fit: cover;
-    background: var(--hairline);
+    /* Some logos are transparent and some have white baked in; white makes them match. */
+    background: #fff;
 }
 
 .tag-list {
@@ -160,6 +188,29 @@ function logoUrl(domain: string) {
     .highlights {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+    }
+}
+
+/* Without motion the logos are a plain wrapping row. */
+@media (prefers-reduced-motion: reduce) {
+    .brand-carousel {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .brand-track {
+        width: auto;
+        animation: none;
+    }
+
+    .brand-list {
+        --brand-gap: 0.75rem;
+        flex-shrink: 1;
+        flex-wrap: wrap;
+    }
+
+    .brand-list[aria-hidden] {
+        display: none;
     }
 }
 </style>

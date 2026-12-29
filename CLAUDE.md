@@ -24,14 +24,13 @@ Personal portfolio for Joe Hahn at **www.joe-hahn.com**.
 
 ### Navigation Model
 
-This is a **single, natively scrolling page** — no router and no scroll hijacking. A fixed navbar links to five sections.
+This is a **single, natively scrolling page** — no router and no scroll hijacking. A fixed navbar links to four sections.
 
 **Sections (in order):**
 1. `home` — Bio + Vanta animated background (full-viewport hero)
 2. `about` — Intro + facts, dogs, smart home
-3. `two-weeks` — two weeks (always lowercase), the job search desktop app (screenshots, features, engineering notes)
-4. `projects` — ShelfIQ, Wordle Clone, Growler Station
-5. `contact` — Contact links
+3. `projects` — two weeks (always lowercase), ShelfIQ, Wordle Clone, Growler Station
+4. `contact` — Contact links
 
 Section IDs are defined in `src/config/sections.ts` and double as element ids / URL hashes (`/#projects`). `useSectionNav()` (called once in `App.vue`) tracks the active section and scroll state and exposes `goToSection(id)`; all three are provided/injected into child components.
 
@@ -39,19 +38,18 @@ Section IDs are defined in `src/config/sections.ts` and double as element ids / 
 
 ```
 src/
-├── App.vue                    # Root — Navbar, the five sections, footer
+├── App.vue                    # Root — Navbar, the four sections, footer
 ├── main.ts                    # Entry — registers Vuetify, Pinia, mounts app
 ├── style.css                  # Global tokens (fonts, hairlines, gutters) + shared text classes
 ├── zindex.css                 # Z-index constants
-├── pages/                     # Top-level sections (Home, About, TwoWeeks, Projects, Contact)
+├── pages/                     # Top-level sections (Home, About, Projects, Contact)
 ├── components/
 │   ├── about/                 # About sub-sections (intro, dogs, smarthome)
 │   ├── bio/                   # Home page bio, scroll button, .NET button
 │   ├── layout/                # PageSection — section wrapper (title rail + content column)
-│   ├── navbar/                # Navbar + NavbarButton (responsive, hamburger <=720px)
-│   ├── projects/              # ProjectSection wrapper + individual project entries
+│   ├── navbar/                # Navbar + NavbarButton (responsive, hamburger <480px)
+│   ├── projects/              # ProjectSection wrapper + individual project entries, AppScreenshot (theme-aware two weeks screenshots)
 │   ├── settings/              # Theme/color settings dialog
-│   ├── twoweeks/              # AppScreenshot — theme-aware two weeks screenshot
 │   └── shared/                # Reusable components (TechChip)
 ├── composables/               # useHaptics, useThemeColors, useSectionNav
 ├── store/                     # Pinia store (globalStore.ts)
@@ -71,14 +69,14 @@ src/
 
 ### Page Layout
 
-- `PageSection` (`src/components/layout/PageSection.vue`) wraps About, two weeks, Projects and Contact: section title in a sticky left rail on wide screens (>=900px), stacked above the content below that. Its top padding clears the fixed navbar when a section is scrolled to.
+- `PageSection` (`src/components/layout/PageSection.vue`) wraps About, Projects and Contact: section title in a sticky left rail on wide screens (>=900px), stacked above the content below that. Its top padding clears the fixed navbar when a section is scrolled to.
 - The hero (`pages/Home.vue`) is `100svh`; everything after it flows at natural height.
 - The navbar is transparent at the top of the page and gains a blurred background + hairline once scrolled. The link for the section in view gets `aria-current` and an underline.
 - `goToSection` smooth-scrolls (instant under `prefers-reduced-motion`), moves focus to the section, and updates the URL hash with `replaceState`.
 
 ### Design Conventions
 
-Keep it plain and editorial: sans-serif body text, monospace only for the hero, navbar and section titles. Separate things with whitespace and hairlines rather than boxes. Avoid tinted cards, icon-in-circle badges, uppercase letter-spaced labels, glows and decorative animation. The theme's primary color is an accent (active nav, link underlines, focus rings), not a fill.
+Keep it plain and editorial: sans-serif body text, monospace only for the hero, navbar and section titles. Separate things with whitespace and hairlines rather than boxes. Avoid tinted cards, icon-in-circle badges, uppercase letter-spaced labels, glows and decorative animation; the ShelfIQ brand carousel is the one deliberate exception (it pauses on hover and is static under `prefers-reduced-motion`). The theme's primary color is an accent (active nav, link underlines, focus rings), not a fill.
 
 ### Theme System
 
@@ -90,19 +88,15 @@ All content is **hardcoded in component templates** — there is no CMS or data 
 
 **Static assets:**
 - Dog images: `public/images/dogs/`
-- two weeks screenshots: `public/images/two-weeks/<name>-light.webp` and `<name>-dark.webp`. They are captures of the app's real components with made-up companies and people, except `editor`, which shows Joe's published resume; `AppScreenshot` picks the one for the current theme, so always add both
-- Resume PDF: `public/JoeHahnResume.pdf`
+- two weeks screenshots: `public/images/two-weeks/<name>-light.webp` and `<name>-dark.webp`. They are captures of the app's real components with made-up companies and people, except `editor`, which shows Joe's real resume; `AppScreenshot` picks the one for the current theme, so always add both
 - SVG icons: `src/assets/icons/`
 
 ## Responsive Breakpoints
 
 - **>=900px** — section title sits in a left rail beside the content
-- **>720px** — full navbar with numbered links
-- **<=900px** — navbar font sizes reduce
-- **<=720px** — hamburger menu
-- **<=600px** — two-column feature grids stack, two weeks home screenshot swaps to a narrower capture
-- **<=480px** — text scales down, fact rows stack, contact links form a 2x2 grid
-- **Viewport height <=768px** — scroll button hidden
+- **>480px** — full navbar with numbered links
+- **<=480px** — hamburger menu, text scales down, fact rows stack, contact links form a grid with Email on its own row
+- **<=768px** — navbar font sizes reduce, scroll button hidden on short viewports
 
 ## Accessibility
 
